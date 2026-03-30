@@ -4,7 +4,7 @@ import { TbLetterC } from "react-icons/tb";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#2b2a2f] text-white w-full px-5 md:pl-32 md:pr-14 py-14 lg:py-20">
+    <footer className="bg-[#27262B] text-white w-full px-5 md:pl-32 md:pr-14 py-14 lg:py-20">
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
 
         {/* LOGO */}
