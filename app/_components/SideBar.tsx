@@ -1,28 +1,18 @@
 "use client";
 import { useState } from "react";
+// import DiscussModal from "./DiscussModal"; // agar modal use karna hai to uncomment karein
 
+// ---------- Icons (consistent size 15x15, fill currentColor) ----------
 const BehanceIcon = () => (
-  <div
-    style={{
-      width: 30,
-      height: 30,
-      borderRadius: "50%",
-      backgroundColor: "#1a1a1a",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-    }}
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    width="15"
+    height="15"
+    fill="currentColor"
   >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="white"
-    >
-      <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.2.836 1.983 2.110 1.983.771 0 1.286-.39 1.540-1h3.106zm-3.066-3.75c-.123-1.097-.75-1.99-1.920-1.99-1.195 0-1.892.91-1.99 1.99h3.91zM7.512 12.374c1.096-.21 1.876-.93 1.876-2.065C9.388 8.447 8.049 7.5 6.21 7.5H1v9h5.454c1.93 0 3.386-1.02 3.386-2.89 0-1.207-.73-1.96-2.328-2.236zM3.5 9.5h2.2c.78 0 1.38.32 1.38 1.06 0 .77-.55 1.1-1.38 1.1H3.5V9.5zm2.45 5.5H3.5v-2.25h2.45c.9 0 1.5.35 1.5 1.1 0 .8-.6 1.15-1.5 1.15z" />
-    </svg>
-  </div>
+    <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.2.836 1.983 2.110 1.983.771 0 1.286-.39 1.540-1h3.106zm-3.066-3.75c-.123-1.097-.75-1.99-1.920-1.99-1.195 0-1.892.91-1.99 1.99h3.91zM7.512 12.374c1.096-.21 1.876-.93 1.876-2.065C9.388 8.447 8.049 7.5 6.21 7.5H1v9h5.454c1.93 0 3.386-1.02 3.386-2.89 0-1.207-.73-1.96-2.328-2.236zM3.5 9.5h2.2c.78 0 1.38.32 1.38 1.06 0 .77-.55 1.1-1.38 1.1H3.5V9.5zm2.45 5.5H3.5v-2.25h2.45c.9 0 1.5.35 1.5 1.1 0 .8-.6 1.15-1.5 1.15z" />
+  </svg>
 );
 
 const LinkedInIcon = () => (
@@ -49,21 +39,29 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
+// ---------- Data ----------
+const NAV_ITEMS = [
+  { label: "OUR CASES", href: "/cases" },
+  { label: "REVIEWS", href: "/#reviews" },
+  { label: "OUR APPROACH", href: "/#our-approach" },
+  { label: "PRICES", href: "/#prices" },
+  { label: "BLOG", href: "/blogs" },
+];
+
+const SOCIAL_LINKS = [
+  { Icon: BehanceIcon, label: "Behance", href: "https://behance.net/yourusername" },
+  { Icon: LinkedInIcon, label: "LinkedIn", href: "https://linkedin.com/in/yourusername" },
+  { Icon: InstagramIcon, label: "Instagram", href: "https://instagram.com/yourusername" },
+  { Icon: MailIcon, label: "Email", href: "mailto:you@example.com" },
+  { Icon: WhatsAppIcon, label: "WhatsApp", href: "https://wa.me/1234567890" },
+];
+
+// ---------- Component ----------
 export default function Sidebar() {
   const [open, setOpen] = useState(false);
-
-  const navItems = ["OUR CASES", "REVIEWS", "OUR APPROACH", "PRICES", "BLOG"];
-
-  const socialIcons = [
-    { Icon: BehanceIcon, label: "Behance" },
-    { Icon: LinkedInIcon, label: "LinkedIn" },
-    { Icon: InstagramIcon, label: "Instagram" },
-    { Icon: MailIcon, label: "Email" },
-    { Icon: WhatsAppIcon, label: "WhatsApp" },
-  ];
+  // const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    // hidden on mobile, flex on md+ screens
     <div
       className="hidden md:flex fixed top-0 left-0 h-full z-50 overflow-hidden"
       style={{
@@ -74,10 +72,7 @@ export default function Sidebar() {
       }}
     >
       {/* Toggle button column */}
-      <div
-        className="shrink-0 flex items-center justify-center"
-        style={{ width: "72px" }}
-      >
+      <div className="shrink-0 flex items-center justify-center" style={{ width: "72px" }}>
         {open ? (
           <button
             onClick={() => setOpen(false)}
@@ -100,14 +95,14 @@ export default function Sidebar() {
         )}
       </div>
 
-      {/* Divider — only visible when open */}
+      {/* Divider */}
       <div
         className="shrink-0 h-screen"
         style={{
           width: "0.5px",
           backgroundColor: "#DBDAD4",
           opacity: open ? 1 : 0,
-          transition: "opacity 0.3s ease " + (open ? "0.3s" : "0s"),
+          transition: `opacity 0.3s ease ${open ? "0.3s" : "0s"}`,
         }}
       />
 
@@ -117,7 +112,7 @@ export default function Sidebar() {
         style={{
           width: "298px",
           opacity: open ? 1 : 0,
-          transition: "opacity 0.3s ease " + (open ? "0.3s" : "0s"),
+          transition: `opacity 0.3s ease ${open ? "0.3s" : "0s"}`,
           pointerEvents: open ? "auto" : "none",
         }}
       >
@@ -126,17 +121,21 @@ export default function Sidebar() {
 
         {/* Nav + CTA */}
         <nav className="flex flex-col gap-1.5">
-          {navItems.map((item) => (
+          {NAV_ITEMS.map(({ label, href }) => (
             <a
-              key={item}
-              href="#"
+              key={label}
+              href={href}
               className="text-[17px] text-[#27262B] hover:opacity-80 transition-opacity"
             >
-              {item}
+              {label}
             </a>
           ))}
 
           <button
+            onClick={() => {
+              // setModalOpen(true);
+              console.log("Open schedule modal");
+            }}
             className="mt-6 flex items-center gap-3 self-start px-6 py-2.5 rounded-full text-white text-[0.72rem] tracking-widest font-medium hover:opacity-80 transition-opacity whitespace-nowrap"
             style={{
               backgroundColor: "#1a1a1a",
@@ -152,10 +151,12 @@ export default function Sidebar() {
 
         {/* Social icons */}
         <div className="flex gap-2 justify-end">
-          {socialIcons.map(({ Icon, label }) => (
+          {SOCIAL_LINKS.map(({ Icon, label, href }) => (
             <a
               key={label}
-              href="#"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={label}
               className="w-10 h-10 rounded-full flex items-center justify-center text-white hover:opacity-70 transition-opacity"
               style={{ backgroundColor: "#1a1a1a" }}
