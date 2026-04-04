@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { IoCloseSharp } from "react-icons/io5";
 
 interface DiscussModalProps {
@@ -10,6 +10,15 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
   const [minBudget, setMinBudget] = useState(5000);
   const [maxBudget, setMaxBudget] = useState(8000);
   const [services, setServices] = useState<string[]>([]);
+
+  // Lock background scroll when modal opens
+  useEffect(() => {
+    const originalStyle = window.getComputedStyle(document.body).overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = originalStyle;
+    };
+  }, []);
 
   const toggleService = (service: string) => {
     setServices((prev) =>
@@ -22,7 +31,7 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-sm">
       <div
-        className="bg-[#F5F4F0] w-full max-w-7xl rounded-t-3xl overflow-y-auto max-h-[90vh] relative modal-scroll mx-5"
+        className="bg-[#F5F4F0] w-full max-w-7xl rounded-t-3xl overflow-y-auto max-h-[90vh] relative modal-scroll mx-3"
         style={{
           animation: "slideUp 0.9s cubic-bezier(0.19,1,0.22,1)",
           scrollbarWidth: "none",
@@ -37,7 +46,7 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
           }
         `}</style>
 
-        {/* Close button - responsive position */}
+        {/* Close button */}
         <button
           onClick={onClose}
           className="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 rounded-full bg-white flex items-center justify-center hover:opacity-70 transition-opacity z-10"
@@ -45,7 +54,7 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
           <IoCloseSharp size={18} />
         </button>
 
-        {/* Main content with responsive padding */}
+        {/* Main content */}
         <div className="px-4 py-6 sm:px-8 sm:py-10 md:px-16 md:py-12">
           {/* Header */}
           <div className="text-center mb-8 md:mb-12">
@@ -60,7 +69,7 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
             </p>
           </div>
 
-          {/* Row 1 - Responsive grid */}
+          {/* Row 1 */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 mb-6 md:mb-8">
             <div>
               <label className="block font-semibold text-[#27262B] mb-2 md:mb-3 text-sm md:text-base">
@@ -113,7 +122,7 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
             />
           </div>
 
-          {/* I need - checkboxes responsive wrap */}
+          {/* I need */}
           <div className="mb-6 md:mb-8">
             <label className="block font-semibold text-[#27262B] mb-3 md:mb-4 text-sm md:text-base">
               I need
@@ -147,7 +156,7 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
             />
           </div>
 
-          {/* Budget slider - responsive touch friendly */}
+          {/* Budget slider */}
           <div className="mb-8 md:mb-10">
             <label className="block font-semibold text-[#27262B] mb-1 text-sm md:text-base">
               What&apos;s your budget
@@ -196,7 +205,7 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
             </div>
           </div>
 
-          {/* Submit button - responsive padding */}
+          {/* Submit button */}
           <button className="w-full bg-[#27262B] text-white py-3 md:py-4 rounded-2xl tracking-widest text-xs sm:text-sm font-medium hover:opacity-80 transition-opacity">
             SUBMIT
           </button>

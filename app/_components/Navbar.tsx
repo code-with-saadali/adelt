@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 import DiscussModal from "./DiscussModal";
-// import DiscussModal from "./DiscussModal";
 
 const NAV_ITEMS = [
   { label: "OUR CASES", href: "/cases" },
@@ -32,14 +31,12 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ================= NAVBAR ================= */}
-      <nav className="absolute top-0 left-0 md:left-24 right-0 z-40 h-28 flex items-center justify-between px-8">
-        {/* LOGO */}
+      {/* NAVBAR */}
+      <nav className="absolute top-0 left-0 md:left-24 right-0 z-40 h-28 flex items-center justify-between px-5">
         <Link href="/" className="cursor-pointer">
-         <Image src="/logo.svg" alt="adelt" width={120} height={40}/>
+          <Image src="/logo.svg" alt="adelt" width={120} height={40} />
         </Link>
 
-        {/* MOBILE BUTTON */}
         <button
           onClick={() => setMobileOpen(true)}
           className="md:hidden flex flex-col gap-1.5"
@@ -49,7 +46,6 @@ export default function Navbar() {
           <span className="w-6 h-0.5 bg-black" />
         </button>
 
-        {/* DESKTOP CTA */}
         <button
           onClick={() => setOpen(true)}
           className="hidden md:flex bg-[#27262B] px-5 py-2.5 rounded-full text-white text-[15px] items-center gap-2"
@@ -59,17 +55,14 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* ================= MOBILE MENU ================= */}
+      {/* MOBILE MENU */}
       <div
         className={`fixed top-0 right-0 h-full w-full z-50 bg-white flex flex-col px-8 py-8
         transform transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)]
         ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}
       >
-        {/* TOP BAR */}
         <div className="flex items-center justify-between mb-12">
-          <h1 className="text-[42px] font-medium tracking-tight text-[#27262B]">
-            adelt
-          </h1>
+          <h1 className="text-[42px] font-medium tracking-tight text-[#27262B]">adelt</h1>
           <button
             onClick={() => setMobileOpen(false)}
             className="text-2xl text-[#27262B] hover:opacity-60 transition"
@@ -78,7 +71,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* NAV LINKS */}
         <nav className="flex flex-col gap-5 flex-1">
           {NAV_ITEMS.map(({ label, href }) => (
             <Link
@@ -91,7 +83,6 @@ export default function Navbar() {
             </Link>
           ))}
 
-          {/* CTA */}
           <button
             onClick={() => {
               setMobileOpen(false);
@@ -107,7 +98,6 @@ export default function Navbar() {
           </button>
         </nav>
 
-        {/* SOCIAL LINKS */}
         <div className="flex gap-4 mt-10 text-sm text-gray-500">
           {SOCIAL_LINKS.map(({ label, href }) => (
             <a
@@ -123,7 +113,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* ================= MODAL ================= */}
+      {/* MODAL */}
       {open && <DiscussModal onClose={() => setOpen(false)} />}
     </>
   );
