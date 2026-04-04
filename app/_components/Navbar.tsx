@@ -35,7 +35,9 @@ export default function Navbar() {
       {/* ================= NAVBAR ================= */}
       <nav className="absolute top-0 left-0 md:left-24 right-0 z-40 h-28 flex items-center justify-between px-8">
         {/* LOGO */}
-        <Image src="/logo.svg" alt="adelt" width={120} height={40} />
+        <Link href="/" className="cursor-pointer">
+         <Image src="/logo.svg" alt="adelt" width={120} height={40}/>
+        </Link>
 
         {/* MOBILE BUTTON */}
         <button
