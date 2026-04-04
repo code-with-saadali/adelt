@@ -11,12 +11,30 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
   const [maxBudget, setMaxBudget] = useState(8000);
   const [services, setServices] = useState<string[]>([]);
 
-  // Lock background scroll when modal opens
+  // 🔥 Scroll lock for mobile + desktop
   useEffect(() => {
-    const originalStyle = window.getComputedStyle(document.body).overflow;
-    document.body.style.overflow = "hidden";
+    const scrollY = window.scrollY;
+    const body = document.body;
+
+    // Save original styles
+    const originalPosition = body.style.position;
+    const originalTop = body.style.top;
+    const originalWidth = body.style.width;
+    const originalOverflow = body.style.overflow;
+
+    // Lock scroll
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+
     return () => {
-      document.body.style.overflow = originalStyle;
+      // Restore original styles
+      body.style.position = originalPosition;
+      body.style.top = originalTop;
+      body.style.width = originalWidth;
+      body.style.overflow = originalOverflow;
+      window.scrollTo(0, scrollY);
     };
   }, []);
 
@@ -36,6 +54,7 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
           animation: "slideUp 0.9s cubic-bezier(0.19,1,0.22,1)",
           scrollbarWidth: "none",
           msOverflowStyle: "none",
+          overscrollBehavior: "contain",
         }}
       >
         <style>{`
@@ -54,7 +73,7 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
           <IoCloseSharp size={18} />
         </button>
 
-        {/* Main content */}
+        {/* Main content (same as before) */}
         <div className="px-4 py-6 sm:px-8 sm:py-10 md:px-16 md:py-12">
           {/* Header */}
           <div className="text-center mb-8 md:mb-12">
