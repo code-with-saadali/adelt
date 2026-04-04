@@ -97,7 +97,7 @@ export default function Navbar() {
               setMobileOpen(false);
               setOpen(true);
             }}
-            className="mt-10 flex items-center gap-3 px-6 py-3 rounded-full text-white text-xs tracking-widest"
+            className="mt-10 flex items-center justify-center gap-3 px-6 py-3 rounded-full text-white text-xs tracking-widest"
             style={{ backgroundColor: "#1a1a1a" }}
           >
             SCHEDULE A CALL

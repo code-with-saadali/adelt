@@ -22,7 +22,7 @@ export default function DiscussModal({ onClose }: DiscussModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-sm">
       <div
-        className="bg-[#F5F4F0] w-full max-w-7xl rounded-t-3xl overflow-y-auto max-h-[90vh] relative modal-scroll"
+        className="bg-[#F5F4F0] w-full max-w-7xl rounded-t-3xl overflow-y-auto max-h-[90vh] relative modal-scroll mx-5"
         style={{
           animation: "slideUp 0.9s cubic-bezier(0.19,1,0.22,1)",
           scrollbarWidth: "none",
