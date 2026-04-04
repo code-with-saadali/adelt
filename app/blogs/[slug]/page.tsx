@@ -94,7 +94,7 @@ export default async function BlogDetailPage({ params }: Props) {
   const normalPart = words.slice(0, -2).join(" ");
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white py-28">
       {/* Breadcrumb */}
       <div className="text-center pt-10 pb-6 px-5">
         <div className="flex items-center justify-center gap-2 text-sm text-gray-400">
